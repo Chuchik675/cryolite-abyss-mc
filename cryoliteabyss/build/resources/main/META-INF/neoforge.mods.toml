@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="cryoliteabyss"
+version="1.0.0"
+displayName="Cryolite Abyss"
+authors="YourName"
+description='''Adds the Cryolite Abyss dimension, Aurora Shard teleport item, and cold survival mechanics.'''
+
+[[dependencies.cryoliteabyss]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cryoliteabyss]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1, 1.22)"
+ordering="NONE"
+side="BOTH"

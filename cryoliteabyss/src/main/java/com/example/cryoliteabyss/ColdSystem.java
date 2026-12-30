@@ -33,21 +33,20 @@ public class ColdSystem {
         }
     }
 
-    private static boolean isWearingLeatherArmor(ServerPlayer player) {
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() == EquipmentSlot.Type.ARMOR) {
-                ItemStack stack = player.getItemBySlot(slot);
-                if (!stack.is(Items.LEATHER_HELMET) &&
-                    !stack.is(Items.LEATHER_CHESTPLATE) &&
-                    !stack.is(Items.LEATHER_LEGGINGS) &&
-                    !stack.is(Items.LEATHER_BOOTS)) {
-                    return false;
-                }
+   private static boolean isWearingLeatherArmor(ServerPlayer player) {
+    for (EquipmentSlot slot : EquipmentSlot.values()) {
+        if (slot.isArmor()) {
+            ItemStack stack = player.getItemBySlot(slot);
+            if (!stack.is(Items.LEATHER_HELMET) &&
+                !stack.is(Items.LEATHER_CHESTPLATE) &&
+                !stack.is(Items.LEATHER_LEGGINGS) &&
+                !stack.is(Items.LEATHER_BOOTS)) {
+                return false;
             }
         }
-        return true;
     }
-
+    return true;
+}
     private static boolean isNearHeat(ServerPlayer player) {
         BlockPos pos = player.blockPosition();
         for (BlockPos checkPos : BlockPos.betweenClosed(pos.offset(-5, -5, -5), pos.offset(5, 5, 5))) {

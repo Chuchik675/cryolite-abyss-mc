@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:blue_ice" },
+    { "item": "minecraft:snow_block" },
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:quartz" },
+    { "item": "minecraft:diamond" }
+  ],
+  "result": {
+    "item": "cryoliteabyss:aurora_shard"
+  }
+}
