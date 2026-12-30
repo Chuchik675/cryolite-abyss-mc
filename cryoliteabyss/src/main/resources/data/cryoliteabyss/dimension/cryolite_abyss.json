@@ -1,0 +1,11 @@
+{
+  "type": "cryoliteabyss:cryolite_abyss",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "cryoliteabyss:cryolite_abyss"
+    },
+    "settings": "minecraft:overworld"
+  }
+}
