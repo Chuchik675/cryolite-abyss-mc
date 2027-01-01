@@ -6,6 +6,6 @@
       "type": "minecraft:fixed",
       "biome": "cryoliteabyss:cryolite_abyss"
     },
-    "settings": "minecraft:overworld"
+    "settings": "cryoliteabyss:cryolite_abyss"
   }
 }

@@ -15,6 +15,7 @@ public class CryoliteAbyssMod {
     public CryoliteAbyssMod(IEventBus modEventBus) {
         ModItems.register(modEventBus);
         modEventBus.addListener(ModItems::addCreative);
+        ModFeatures.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(ColdSystem::onPlayerTick);
         LOGGER.info("Cryolite Abyss loaded!");
