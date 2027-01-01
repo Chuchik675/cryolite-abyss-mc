@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "cryoliteabyss:cryolite_abyss",
+  "features": [
+    "cryoliteabyss:rare_ice_spike",
+    "cryoliteabyss:rare_iceberg_pillar",
+    "cryoliteabyss:rare_iceberg_packed",
+    "cryoliteabyss:rare_iceberg_blue"
+  ],
+  "step": "surface_structures"
+}
