@@ -1,12 +1,14 @@
 {
   "has_precipitation": true,
-  "temperature": 0.0,
-  "downfall": 0.5,
+  "temperature": -0.5,
+  "downfall": 0.8,
   "effects": {
-    "sky_color": 8364543,
-    "fog_color": 12638463,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
+    "sky_color": 1784687,
+    "fog_color": 8969727,
+    "water_color": 2781079,
+    "water_fog_color": 1328476,
+    "grass_color": 7846860,
+    "foliage_color": 7846860,
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -33,5 +35,17 @@
   },
   "spawn_costs": {},
   "carvers": {},
-  "features": []
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
 }

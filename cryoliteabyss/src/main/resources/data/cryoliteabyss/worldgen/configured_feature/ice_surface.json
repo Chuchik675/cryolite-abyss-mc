@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 24,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:grass_block",
+            "minecraft:mycelium",
+            "minecraft:podzol"
+          ]
+        },
+        "state": {
+          "Name": "minecraft:packed_ice"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:dirt",
+            "minecraft:coarse_dirt"
+          ]
+        },
+        "state": {
+          "Name": "minecraft:blue_ice"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:stone",
+            "minecraft:andesite",
+            "minecraft:diorite",
+            "minecraft:granite"
+          ]
+        },
+        "state": {
+          "Name": "minecraft:snow_block"
+        }
+      }
+    ]
+  }
+}

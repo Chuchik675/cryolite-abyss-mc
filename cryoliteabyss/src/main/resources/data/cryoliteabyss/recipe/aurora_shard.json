@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     { "item": "minecraft:blue_ice" },
     { "item": "minecraft:snow_block" },
@@ -8,6 +9,7 @@
     { "item": "minecraft:diamond" }
   ],
   "result": {
-    "item": "cryoliteabyss:aurora_shard"
+    "count": 1,
+    "id": "cryoliteabyss:aurora_shard"
   }
 }
