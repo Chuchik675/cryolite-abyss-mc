@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="cryoliteabyss"
-version="1.0.3"
+version="1.0.4"
 displayName="Cryolite Abyss"
 authors="YourName"
 description='''Adds the Cryolite Abyss dimension, Aurora Shard teleport item, and cold survival mechanics.'''
