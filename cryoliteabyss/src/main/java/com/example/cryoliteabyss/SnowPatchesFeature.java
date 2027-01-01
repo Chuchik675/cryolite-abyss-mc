@@ -1,5 +1,6 @@
 package com.example.cryoliteabyss;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class SnowPatchesFeature extends Feature<NoneFeatureConfiguration> {
-    public SnowPatchesFeature(com.mojang.serialization.Codec<NoneFeatureConfiguration> codec) {
+    public SnowPatchesFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
@@ -31,20 +32,19 @@ public class SnowPatchesFeature extends Feature<NoneFeatureConfiguration> {
 
                 int x = origin.getX() + dx;
                 int z = origin.getZ() + dz;
-                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
 
                 if (y <= level.getMinBuildHeight() || y >= level.getMaxBuildHeight()) continue;
-
-                pos.set(x, y, z);
-                if (!level.getBlockState(pos).isAir()) continue;
 
                 pos.set(x, y - 1, z);
                 if (!level.getBlockState(pos).is(Blocks.PACKED_ICE)) continue;
 
+                pos.set(x, y, z);
+                if (!level.getBlockState(pos).isAir()) continue;
+
                 int layers = 1 + random.nextInt(8);
                 BlockState snow = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, layers);
-                pos.set(x, y, z);
-                level.setBlock(pos, snow, 3);
+                level.setBlock(pos, snow, 2);
                 placed = true;
             }
         }

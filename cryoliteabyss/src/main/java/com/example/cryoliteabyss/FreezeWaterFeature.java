@@ -1,5 +1,6 @@
 package com.example.cryoliteabyss;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -8,7 +9,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class FreezeWaterFeature extends Feature<NoneFeatureConfiguration> {
-    public FreezeWaterFeature(com.mojang.serialization.Codec<NoneFeatureConfiguration> codec) {
+    public FreezeWaterFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
@@ -34,7 +35,7 @@ public class FreezeWaterFeature extends Feature<NoneFeatureConfiguration> {
                     if (!level.getBlockState(pos).isAir()) continue;
 
                     pos.set(x, y, z);
-                    level.setBlock(pos, Blocks.PACKED_ICE.defaultBlockState(), 3);
+                    level.setBlock(pos, Blocks.PACKED_ICE.defaultBlockState(), 2);
                     changed = true;
                 }
             }

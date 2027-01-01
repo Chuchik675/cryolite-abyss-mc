@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public class ModCommands {
@@ -25,7 +24,7 @@ public class ModCommands {
                                     if (player.level().dimension().equals(CRYOLITE_ABYSS)) {
                                         ServerLevel overworld = player.server.overworld();
                                         BlockPos base = overworld.getSharedSpawnPos();
-                                        BlockPos pos = overworld.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+                                        BlockPos pos = AuroraShardItem.findSafePos(overworld, base.getX(), base.getZ());
                                         player.teleportTo(overworld, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot(), player.getXRot());
                                         ctx.getSource().sendSuccess(() -> Component.literal("Returned to Overworld."), false);
                                     } else {

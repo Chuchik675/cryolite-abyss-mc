@@ -1,5 +1,6 @@
 package com.example.cryoliteabyss;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -10,7 +11,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class PermafrostFeature extends Feature<NoneFeatureConfiguration> {
-    public PermafrostFeature(com.mojang.serialization.Codec<NoneFeatureConfiguration> codec) {
+    public PermafrostFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
@@ -21,13 +22,14 @@ public class PermafrostFeature extends Feature<NoneFeatureConfiguration> {
         int minX = origin.getX() & ~15;
         int minZ = origin.getZ() & ~15;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int minBuild = level.getMinBuildHeight();
 
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
-                int topY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-                if (topY < level.getMinBuildHeight()) continue;
+                int topY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+                if (topY < minBuild) continue;
 
-                int bottomY = Math.max(level.getMinBuildHeight(), topY - 24);
+                int bottomY = Math.max(minBuild, topY - 24);
                 for (int y = topY; y >= bottomY; y--) {
                     pos.set(x, y, z);
                     BlockState state = level.getBlockState(pos);
@@ -40,7 +42,7 @@ public class PermafrostFeature extends Feature<NoneFeatureConfiguration> {
                             ? Blocks.PACKED_ICE.defaultBlockState()
                             : Blocks.BLUE_ICE.defaultBlockState();
 
-                    level.setBlock(pos, replacement, 3);
+                    level.setBlock(pos, replacement, 2);
                 }
             }
         }
